@@ -1,0 +1,19 @@
+{
+  "DefaultRuleTab": 0,
+  "Comment": "DefaultRuleTab: 0=规则配置1, 1=规则配置2。Rule2Routes 任一匹配则使用规则配置2；* 表示该字段任意。",
+  "Extract": {
+    "ReducerSeriesPatterns": [
+      "(?:减速机系列|系列)[:：\\s]*([^,，;/\\|]+)",
+      "(?:^|[\\s,，;/\\|])([A-Za-z]{1,6})(?:[-_][A-Za-z0-9]+)?(?:[\\s,，;/\\|]|$)"
+    ],
+    "GearboxFrameNoPatterns": [
+      "(?:减速箱机座号|机座号|机座)[:：\\s]*([^,，;/\\|]+)",
+      "[Kk](\\d{2,4})",
+      "(\\d{2,4})(?:型|号|#)"
+    ]
+  },
+  "Rule2Routes": [
+    { "ReducerSeries": "K", "GearboxFrameNo": "*" },
+    { "ReducerSeries": "P", "GearboxFrameNo": "*" }
+  ]
+}

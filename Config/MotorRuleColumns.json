@@ -1,0 +1,28 @@
+{
+  "Rule1Columns": [
+    { "Key": "reducerSeries", "Header": "减速机系列" },
+    { "Key": "gearboxFrameNo", "Header": "减速箱机座号" },
+    { "Key": "gearboxMount", "Header": "减速箱安装方式" },
+    { "Key": "ratio", "Header": "减速比" },
+    { "Key": "mountDirection", "Header": "安装方向" },
+    { "Key": "motorSpec", "Header": "电机规格" },
+    { "Key": "gearboxMaterialAl", "Header": "AL: 减速箱材质" },
+    { "Key": "coolingA", "Header": "A: 冷却方式" },
+    { "Key": "motorMount0", "Header": "0: 电机安装方位" }
+  ],
+  "Rule2Columns": [
+    { "Key": "reducerSeries", "Header": "减速机系列" },
+    { "Key": "gearboxMount", "Header": "减速箱安装方式" },
+    { "Key": "gearboxFrameNo", "Header": "减速箱机座号" },
+    { "Key": "motorEfficiency", "Header": "电机能效" },
+    { "Key": "motorFrameNo", "Header": "电机机座号" },
+    { "Key": "brakeAccessory", "Header": "制动器附件" },
+    { "Key": "tempMonitor", "Header": "温度监测" },
+    { "Key": "brake", "Header": "制动器" },
+    { "Key": "encoder", "Header": "编码器" },
+    { "Key": "ratio", "Header": "减速比" },
+    { "Key": "mountDirection", "Header": "安装方向" },
+    { "Key": "junctionBoxPos", "Header": "接线盒位置" },
+    { "Key": "cableEntryPos", "Header": "进线孔位置" }
+  ]
+}

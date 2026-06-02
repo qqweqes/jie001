@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{0578FB3B-DD64-4A54-A753-A93BF95BF804}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CadPlugins</RootNamespace>
+    <AssemblyName>WmsEquipmentPlugin</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="GcCoreMgd">
+      <HintPath>Lib\GcCoreMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GcDbMgd">
+      <HintPath>Lib\GcDbMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GcMgd">
+      <HintPath>Lib\GcMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="GrxCAD.Interop">
+      <HintPath>Lib\GrxCAD.Interop.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Configuration" />
+    <!-- 浩辰 CAD 2025：请使用与 2025 版本匹配的 DLL（如 GrxCAD.Interop.dll、GcCoreMgd.dll、GcDbMgd.dll、GcMgd.dll）。
+         请将上述 DLL 放入 Lib 文件夹，或修改 HintPath 为浩辰安装目录下实际路径。 -->
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EPPlus" Version="4.5.3.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Runtime.Serialization.Primitives">
+      <Version>4.3.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Models\BlockAttributeExtraction.cs" />
+    <Compile Include="Models\DetailDisplayOrder.cs" />
+    <Compile Include="Models\EquipmentModel.cs" />
+    <Compile Include="Models\DetailRowContext.cs" />
+    <Compile Include="Models\MotorRuleConfig.cs" />
+    <Compile Include="Rules\RecognitionRule.cs" />
+    <Compile Include="Rules\RuleConfigLoader.cs" />
+    <Compile Include="Services\CustomColumnOptionProvider.cs" />
+    <Compile Include="Services\BlockAttributeAppendService.cs" />
+    <Compile Include="Services\EquipmentDetailAttributeSync.cs" />
+    <Compile Include="Services\AuthService.cs" />
+    <Compile Include="Services\LoginState.cs" />
+    <Compile Include="Services\MaterialApiService.cs" />
+    <Compile Include="Services\DataExtractionService.cs" />
+    <Compile Include="Services\GstarDynamicBlockPropertyHelper.cs" />
+    <Compile Include="Services\NumberingProjectionHelper.cs" />
+    <Compile Include="Services\NumberingPathHelper.cs" />
+    <Compile Include="Services\StatisticsService.cs" />
+    <Compile Include="Services\MotorRuleConfigService.cs" />
+    <Compile Include="Export\DataExtractionExcelExporter.cs" />
+    <Compile Include="Export\ExcelExporter.cs" />
+    <Compile Include="UI\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StatisticsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StatisticsForm.Designer.cs">
+      <DependentUpon>StatisticsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\MotorConfigForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\MaterialPickDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\UiFontProvider.cs" />
+    <Compile Include="Commands\PluginExtension.cs" />
+    <Compile Include="Commands\PluginCommands.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Config\EquipmentRules.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Config\MotorRuleColumns.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Config\MotorRuleSelection.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Lib\README.txt" />
+    <None Include="OpenAPIs\login.json">
+      <CodeGenerator>NSwagCSharp</CodeGenerator>
+      <SourceUri>http://erp.newkuani.com:5000/api/Login/login</SourceUri>
+    </None>
+    <None Include="OpenAPIs\login1.json">
+      <CodeGenerator>NSwagCSharp</CodeGenerator>
+      <SourceUri>http://erp.newkuani.com:5000/api/Login/login</SourceUri>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="UI\LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StatisticsForm.resx">
+      <DependentUpon>StatisticsForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="logos.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="GcadVbaLib">
+      <Guid>{ECE4AFFD-F9DE-4762-9954-4A624676CD8C}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- 可选：生成后将 DLL 复制到浩辰支持路径，便于调试。请根据本机路径修改 -->
+  <!--
+  <Target Name="CopyToGstarCAD" AfterTargets="Build">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="C:\Program Files\GstarCAD 2025\Support\" />
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,44 @@
+{
+  "LayerMappings": {
+    "新款网带机（原双幅）": "网带机",
+    "皮带机": "皮带机",
+    "TG - 提升机": "提升机",
+    "提升机": "提升机",
+    "FG - 风管": "风管",
+    "风管": "风管",
+    "DK - 电控箱": "电控箱",
+    "电控箱": "电控箱",
+    "FJ - 风机": "风机",
+    "风机": "风机"
+  },
+  "CustomBlockPropertyColumns": [
+    {
+      "Key": "Custom1",
+      "HeaderText": "电机型号",
+      "AttributeTag": "PCFG1"
+    },
+    {
+      "Key": "Custom2",
+      "HeaderText": "电机编号",
+      "AttributeTag": "PCFG2"
+    }
+  ],
+  "BlockAttributeRules": [
+    {
+      "BlockNamePattern": "*",
+      "AttributeTagForModel": "型号",
+      "AttributeTagForLocation": "位置",
+      "ValueKeywordsForLocation": ["长声", "P1630", "洗鼓池", "区域"]
+    }
+  ],
+  "LengthAreaRules": {
+    "LengthLayers": [ "新款网带机（原双幅）", "皮带机", "FG - 风管", "风管" ],
+    "AreaLayers": ["FG - 风管", "风管"],
+    "MergeSegments": true,
+    "MergeTolerance": 0.01,
+    "LengthMin": 0,
+    "LengthMax": 500,
+    "AreaMin": 0,
+    "AreaMax": 10000
+  }
+}
